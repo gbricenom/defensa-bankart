@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0B0F14">
-  <title>Defensa de Título · Bankart y Hill-Sachs · Lon Vicencio Guzmán</title>
+  <title>Examen de Título · Bankart y Hill-Sachs · Tecnología Médica</title>
   <style>
     :root {
       --bg: #0B0F14;
@@ -1365,7 +1365,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1 class="brand-title">Defensa de Título · Bankart y Hill-Sachs</h1>
-        <p class="brand-sub">Lon Vicencio Guzmán · Tecnología Médica UDP</p>
+        <p class="brand-sub">Examen de Título · Tecnología Médica</p>
       </div>
 
       <nav class="desktop-nav" aria-label="Navegación principal">
@@ -1929,7 +1929,7 @@
         }
       ];
 
-      const SIMULATOR_PROMPT = `Actúa como una Comisión Evaluadora exigente de 3 académicos de Tecnología Médica (Universidad Diego Portales) evaluando el Examen de Título de Lon Vicencio Guzmán sobre "Lesión de Bankart y lesión de Hill-Sachs".
+      const SIMULATOR_PROMPT = `Actúa como una Comisión Evaluadora exigente de 3 académicos de Tecnología Médica (Universidad Diego Portales) evaluando al candidato en el Examen de Título sobre "Lesión de Bankart y lesión de Hill-Sachs".
 
 REGLAS DEL SIMULACRO:
 1. Hazme UNA pregunta por turno (máximo 6 preguntas en total), cubriendo:
@@ -1948,10 +1948,10 @@ Comienza ahora presentando brevemente a la comisión y haciendo la Pregunta 1.`;
          2. STORAGE & INDEXEDDB HELPERS
          ========================================================= */
       const LS_KEYS = {
-        studied: 'lon_bhs_studied_v1',
-        positions: 'lon_bhs_positions_v1',
-        rate: 'lon_bhs_rate_v1',
-        lastPlayed: 'lon_bhs_last_played_v1'
+        studied: 'bhs_studied_v1',
+        positions: 'bhs_positions_v1',
+        rate: 'bhs_rate_v1',
+        lastPlayed: 'bhs_last_played_v1'
       };
 
       const Store = {
@@ -1971,7 +1971,7 @@ Comienza ahora presentando brevemente a la comisión y haciendo la Pregunta 1.`;
       };
 
       const MediaDB = {
-        dbName: 'LonExamenTituloDB',
+        dbName: 'ExamenTituloDB',
         storeName: 'mediaFiles',
         dbPromise: null,
         open() {
@@ -2140,7 +2140,7 @@ Comienza ahora presentando brevemente a la comisión y haciendo la Pregunta 1.`;
         const diff = target - Date.now();
         const grid = document.getElementById('countdownGrid');
         if (diff <= 0) {
-          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:10px; color:var(--amber); font-weight:700;">¡Hoy es tu Defensa de Título! Mucho éxito, Lon.</div>`;
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:10px; color:var(--amber); font-weight:700;">¡Hoy es el Examen de Título! Mucho éxito.</div>`;
           return;
         }
         const days = Math.floor(diff / 86400000);
