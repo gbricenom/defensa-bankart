@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0F14">
+  <title>Defensa de Título · Bankart y Hill-Sachs · Lon Vicencio Guzmán</title>
+  <style>
+    :root {
+      --bg: #0B0F14;
+      --surface: #131922;
+      --surface-elevated: #192230;
+      --border: rgba(243, 246, 250, 0.10);
+      --border-strong: rgba(34, 211, 238, 0.35);
+      --amber: #F5B700;
+      --amber-dim: rgba(245, 183, 0, 0.14);
+      --text: #F3F6FA;
+      --text-muted: #98A6B8;
+      --cyan: #22D3EE;
+      --cyan-dim: rgba(34, 211, 238, 0.13);
+      --danger: #F87171;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.42);
+      --success: #34D399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-height: 68px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 20px);
+    }
+
+    button, input, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* TOP HEADER */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 20, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .desktop-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .desktop-nav-btn.active {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.28);
+    }
+
+    .header-upload-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .header-upload-btn:hover {
+      background: rgba(34, 211, 238, 0.22);
+    }
+
+    .header-upload-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* MAIN CONTAINER */
+    .app-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* PERSISTENT PROGRESS & COUNTDOWN STRIP */
+    .status-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .countdown-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-unit {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .cd-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    .progress-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-pct {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .progress-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .progress-breakdown strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    /* TAB PANELS */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 14px;
+    }
+
+    /* INICIO DASHBOARD */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .resume-card {
+      border-color: rgba(34, 211, 238, 0.32);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), var(--surface) 60%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resume-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-btn {
+      min-height: 74px;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .quick-btn-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .quick-btn-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .checklist-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .checklist-row .tag-cyan {
+      flex-shrink: 0;
+    }
+
+    /* COMMON BUTTONS & BADGES */
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #0B0F14;
+    }
+
+    .btn-primary:hover {
+      background: #FFCA28;
+    }
+
+    .btn-cyan {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .btn-cyan:hover {
+      background: rgba(34, 211, 238, 0.22);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 0.82rem;
+    }
+
+    .tag-cyan {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-amber {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--amber-dim);
+      color: var(--amber);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .tag-muted {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .tag-success {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* MULTIMEDIA TAB */
+    .multimedia-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .media-card.is-studied {
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .media-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .media-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .media-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .studied-toggle {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .studied-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .studied-toggle.checked {
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.4);
+      background: var(--success-bg);
+    }
+
+    /* CUSTOM ACTIVE STUDY PLAYER */
+    .player-shell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-stage {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .seek-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .media-seek {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .resume-pill {
+      color: var(--cyan);
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+
+    .transport-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 8px;
+    }
+
+    .transport-btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .transport-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .transport-btn.play-main {
+      background: var(--amber);
+      color: #0B0F14;
+      border-color: var(--amber);
+    }
+
+    .transport-btn.play-main:hover {
+      background: #FFCA28;
+    }
+
+    .speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .speed-btn {
+      min-height: 36px;
+      min-width: 44px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .speed-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .media-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .missing-box {
+      background: rgba(245, 183, 0, 0.06);
+      border: 1px dashed rgba(245, 183, 0, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .missing-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .missing-path {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+
+    .pdf-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pdf-box .btn {
+      flex: 1 1 130px;
+    }
+
+    /* DEFENSA TAB */
+    .defensa-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .gold-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .gold-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gold-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+
+    .gold-metric {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--amber);
+      font-family: var(--font-mono);
+    }
+
+    .gold-detail {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .opinion-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .opinion-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opinion-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .opinion-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .opinion-body {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .damage-alert {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .damage-title {
+      color: var(--danger);
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .damage-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .damage-list li {
+      background: rgba(11, 15, 20, 0.55);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .strike-wrong {
+      color: var(--danger);
+      text-decoration: line-through;
+      font-family: var(--font-mono);
+    }
+
+    .fix-right {
+      color: var(--success);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    /* FLASHCARDS TRAINER */
+    .flashcard-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fc-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      min-width: 68px;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+    }
+
+    .timer-readout.warn {
+      color: var(--amber);
+      border-color: rgba(245, 183, 0, 0.45);
+    }
+
+    .timer-readout.critical {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .timer-bar {
+      width: 100%;
+      height: 5px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--cyan);
+      transition: width 0.25s linear, background 0.25s ease;
+    }
+
+    .fc-scene {
+      perspective: 1200px;
+      width: 100%;
+    }
+
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .fc-front {
+      background: var(--bg);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+    }
+
+    .fc-back {
+      background: #0F1722;
+      border: 1px solid rgba(245, 183, 0, 0.42);
+      transform: rotateY(180deg);
+    }
+
+    .fc-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .fc-answer-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .fc-takeaway {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--amber-dim);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .fc-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .fc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 8px;
+    }
+
+    /* NOTEBOOKLM TAB */
+    .nlm-hero {
+      background: linear-gradient(140deg, rgba(34, 211, 238, 0.10), var(--surface) 55%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .nlm-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .prompt-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    /* BOTTOM NAVIGATION (MOBILE) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(11, 15, 20, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .bottom-nav-btn {
+      min-height: 52px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--cyan);
+      background: var(--cyan-dim);
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 7, 11, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-box.pdf-modal-box {
+      max-width: 960px;
+      height: 88dvh;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(34, 211, 238, 0.42);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 26px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .dropzone.dragover {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .pdf-frame-wrap {
+      flex: 1;
+      min-height: 360px;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .pdf-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 18px);
+      transform: translateX(-50%) translateY(20px);
+      background: #1B2533;
+      color: var(--text);
+      border: 1px solid var(--cyan);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* DESKTOP RESPONSIVE */
+    @media (min-width: 768px) {
+      .status-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gold-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .opinion-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .nlm-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1.15fr 1fr;
+      }
+
+      .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 32px;
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+
+      .desktop-nav {
+        display: flex;
+      }
+
+      .brand-title {
+        font-size: 1.18rem;
+      }
+
+      .app-main {
+        padding: 22px 24px;
+      }
+
+      .gold-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .media-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .multimedia-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .toast {
+        bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="brand-title">Defensa de Título · Bankart y Hill-Sachs</h1>
+        <p class="brand-sub">Lon Vicencio Guzmán · Tecnología Médica UDP</p>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button class="desktop-nav-btn active" data-tab="inicio" type="button">Inicio</button>
+        <button class="desktop-nav-btn" data-tab="multimedia" type="button">Multimedia</button>
+        <button class="desktop-nav-btn" data-tab="defensa" type="button">Defensa</button>
+        <button class="desktop-nav-btn" data-tab="notebooklm" type="button">NotebookLM</button>
+      </nav>
+
+      <button class="header-upload-btn" id="openUploadBtn" type="button" aria-label="Subir material local">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Subir material</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- PERSISTENT COUNTDOWN + GLOBAL PROGRESS -->
+    <section class="status-strip" aria-label="Resumen de examen y progreso">
+      <div class="card countdown-card">
+        <div class="eyebrow">
+          <span>Cuenta regresiva · Examen de Título</span>
+          <span class="tag-muted">05 Ene 2027 · 09:00 UTC-3</span>
+        </div>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="cd-unit"><div class="cd-val" id="cdDays">--</div><div class="cd-lbl">Días</div></div>
+          <div class="cd-unit"><div class="cd-val" id="cdHours">--</div><div class="cd-lbl">Horas</div></div>
+          <div class="cd-unit"><div class="cd-val" id="cdMins">--</div><div class="cd-lbl">Min</div></div>
+          <div class="cd-unit"><div class="cd-val" id="cdSecs">--</div><div class="cd-lbl">Seg</div></div>
+        </div>
+      </div>
+
+      <div class="card progress-card">
+        <div class="eyebrow">
+          <span>Progreso global de estudio</span>
+          <span class="tag-cyan" id="progressRatio">0 / 8 estudiados</span>
+        </div>
+        <div class="progress-header">
+          <span class="progress-pct" id="progressPct">0%</span>
+          <span class="progress-meta" id="progressStatusText">Marca cada recurso como estudiado</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-breakdown" id="progressBreakdown"></div>
+      </div>
+    </section>
+
+    <!-- TAB 1: INICIO -->
+    <section class="tab-panel active" id="tab-inicio" aria-labelledby="heading-inicio">
+      <h2 class="sr-only" id="heading-inicio">Inicio</h2>
+      <div class="dashboard-grid">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <!-- RESUME CARD -->
+          <div class="card resume-card" id="resumeCard">
+            <div class="eyebrow">
+              <span>Retomar estudio activo</span>
+              <span class="tag-cyan" id="resumeTag">Listo</span>
+            </div>
+            <div class="resume-title" id="resumeTitle">Empieza con el repaso exprés de 1:29</div>
+            <p class="section-sub" style="margin:0;" id="resumeMeta">Tu avance en segundos se guarda automáticamente en este dispositivo.</p>
+            <div>
+              <button class="btn btn-primary" id="resumeActionBtn" type="button">Ir a Multimedia</button>
+            </div>
+          </div>
+
+          <!-- QUICK NAVIGATION -->
+          <div class="quick-actions">
+            <button class="quick-btn" type="button" data-jump-tab="multimedia" data-jump-filter="audio">
+              <span class="quick-btn-title">Audios de Defensa</span>
+              <span class="quick-btn-desc">4 audios con velocidad 1x–2x y memoria de segundo</span>
+            </button>
+            <button class="quick-btn" type="button" data-jump-tab="multimedia" data-jump-filter="video">
+              <span class="quick-btn-title">Videos Clave</span>
+              <span class="quick-btn-desc">Síntesis bipolar (1:41) + clase completa (8:25)</span>
+            </button>
+            <button class="quick-btn" type="button" data-jump-tab="defensa">
+              <span class="quick-btn-title">Flashcards 60s</span>
+              <span class="quick-btn-desc">8 tarjetas de síntesis oral + 6 Cifras de Oro</span>
+            </button>
+            <button class="quick-btn" type="button" data-jump-tab="notebooklm">
+              <span class="quick-btn-title">Simulador Comisión</span>
+              <span class="quick-btn-desc">Acceso directo a NotebookLM y prompt 1 clic</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STRATEGIC ROUTE -->
+        <div class="card">
+          <h3 class="section-heading" style="margin-bottom:8px;">Ruta Crítica para el 5 de Enero</h3>
+          <p class="section-sub" style="margin-bottom:10px;">Enfoque de alto rendimiento alineado a la rúbrica UDP.</p>
+          <div class="checklist-mini">
+            <div class="checklist-row">
+              <span><strong>1.</strong> Fijar las 6 Cifras de Oro y erratas del PDF</span>
+              <span class="tag-amber">10 min</span>
+            </div>
+            <div class="checklist-row">
+              <span><strong>2.</strong> Escuchar Audio Breve + Video Bipolar a 1.25x</span>
+              <span class="tag-cyan">Repaso</span>
+            </div>
+            <div class="checklist-row">
+              <span><strong>3.</strong> Entrenar 8 Flashcards con reloj de 60 segundos</span>
+              <span class="tag-cyan">Oral</span>
+            </div>
+            <div class="checklist-row">
+              <span><strong>4.</strong> Ronda dura en Chat de Comisión (NotebookLM)</span>
+              <span class="tag-amber">Simulacro</span>
+            </div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-cyan btn-sm" type="button" data-jump-tab="defensa">Abrir Control de Daños</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="inicioUploadBtn">+ Agregar archivo local</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTIMEDIA -->
+    <section class="tab-panel" id="tab-multimedia" aria-labelledby="heading-multimedia">
+      <div class="multimedia-toolbar">
+        <div>
+          <h2 class="section-heading" id="heading-multimedia" style="margin-bottom:4px;">Catálogo Multimedia</h2>
+          <p class="section-sub" style="margin-bottom:0;">Reproductor con memoria de posición, velocidad 1.0x–2.0x y almacenamiento offline.</p>
+        </div>
+        <button class="btn btn-cyan" id="multimediaUploadBtn" type="button">+ Subir material</button>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filtrar recursos multimedia">
+        <button class="filter-pill active" data-filter="todos" type="button">Todos <span class="filter-count" id="count-todos">0</span></button>
+        <button class="filter-pill" data-filter="audio" type="button">Audios <span class="filter-count" id="count-audio">0</span></button>
+        <button class="filter-pill" data-filter="video" type="button">Videos <span class="filter-count" id="count-video">0</span></button>
+        <button class="filter-pill" data-filter="pdf" type="button">PDFs <span class="filter-count" id="count-pdf">0</span></button>
+        <button class="filter-pill" data-filter="subidos" type="button">Subidos <span class="filter-count" id="count-subidos">0</span></button>
+      </div>
+
+      <div class="media-grid" id="mediaGrid"></div>
+    </section>
+
+    <!-- TAB 3: DEFENSA -->
+    <section class="tab-panel" id="tab-defensa" aria-labelledby="heading-defensa">
+      <h2 class="sr-only" id="heading-defensa">Módulo Defensa Offline</h2>
+      <div class="defensa-stack">
+
+        <!-- 1. 6 CIFRAS DE ORO -->
+        <div>
+          <h3 class="section-heading">6 Cifras de Oro</h3>
+          <p class="section-sub">Datos cuantitativos clave para responder con precisión basada en evidencia.</p>
+          <div class="gold-grid" id="goldGrid"></div>
+        </div>
+
+        <!-- 2. OPINION PERSONAL CRITICA -->
+        <div>
+          <h3 class="section-heading">Opinión Personal Crítica <span class="tag-amber">0,50 pts rúbrica</span></h3>
+          <p class="section-sub">3 argumentos ejecutivos desde el rol clínico-técnico del Tecnólogo Médico.</p>
+          <div class="opinion-grid" id="opinionGrid"></div>
+        </div>
+
+        <!-- 3. ALERTA ROJA: CONTROL DE DANOS -->
+        <div class="damage-alert" role="region" aria-label="Control de Daños del PDF enviado">
+          <div class="damage-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Control de Daños · PDF ya enviado</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text);">No te disculpes en exceso ni te pongas a la defensiva: corrige verbalmente con seguridad y dominio técnico al pasar por esas láminas.</p>
+          <ul class="damage-list">
+            <li><strong>Diapositiva 14:</strong> aparece escrito <span class="strike-wrong">"En fase"</span> → pronunciar y aclarar con naturalidad <span class="fix-right">"vista en face"</span> (proyección sagital oblicua de frente a la cavidad glenoidea en TC 3D con sustracción humeral).</li>
+            <li><strong>Proyección axial:</strong> aparece tipiado <span class="strike-wrong">"axial 0 Velpeau"</span> → leer con fluidez <span class="fix-right">"axial o Velpeau"</span> (error tipográfico menor de teclado).</li>
+            <li><strong>Referencias:</strong> revisar orden alfabético de <span class="fix-right">Laur (2025)</span>; si la comisión lo señala, agradecer brevemente la observación y volver al contenido técnico.</li>
+          </ul>
+        </div>
+
+        <!-- 4. MINI-ENTRENADOR DE FLASHCARDS -->
+        <div class="flashcard-panel">
+          <div class="fc-topbar">
+            <div>
+              <h3 class="section-heading" style="margin-bottom:2px;">Mini-Entrenador de Flashcards</h3>
+              <span class="tag-cyan" id="fcCounter">Tarjeta 1 / 8</span>
+            </div>
+            <div class="timer-box">
+              <div class="timer-readout" id="timerReadout">01:00</div>
+              <button class="btn btn-cyan btn-sm" id="timerToggleBtn" type="button">Iniciar 60s</button>
+              <button class="btn btn-ghost btn-sm" id="timerResetBtn" type="button">Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="timer-bar"><div class="timer-bar-fill" id="timerBarFill"></div></div>
+
+          <div class="fc-scene">
+            <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Voltear tarjeta de estudio">
+              <div class="fc-face fc-front">
+                <div class="eyebrow">
+                  <span id="fcCategory">Categoría</span>
+                  <span class="tag-amber">Pregunta oral</span>
+                </div>
+                <div class="fc-question" id="fcQuestion"></div>
+                <div class="fc-hint">Toca la tarjeta (o presiona Espacio) para ver la respuesta modelo</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="eyebrow">
+                  <span id="fcCategoryBack">Respuesta clave</span>
+                  <span class="tag-success">Síntesis &le;60s</span>
+                </div>
+                <ul class="fc-answer-list" id="fcAnswerList"></ul>
+                <div class="fc-takeaway" id="fcTakeaway"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn btn-ghost" id="fcPrevBtn" type="button">&larr; Anterior</button>
+            <button class="btn btn-primary" id="fcFlipBtn" type="button">Voltear</button>
+            <button class="btn btn-ghost" id="fcNextBtn" type="button">Siguiente &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NOTEBOOKLM -->
+    <section class="tab-panel" id="tab-notebooklm" aria-labelledby="heading-nlm">
+      <div class="nlm-hero">
+        <div class="eyebrow">
+          <span>Entorno interactivo de práctica IA</span>
+          <span class="tag-cyan">Enlace directo</span>
+        </div>
+        <h2 class="section-heading" id="heading-nlm" style="margin-bottom:0;">NotebookLM · Defensa Bankart y Hill-Sachs</h2>
+        <p style="font-size:0.9rem; color:var(--text);">Accede al cuaderno cargado con tu presentación, rúbrica y bibliografía para entrenar respuestas exigentes en tiempo real.</p>
+        <div>
+          <a class="btn btn-primary" style="width:100%; max-width:360px;" href="https://notebook.google.com/notebook/237881ca-7582-492a-982a-f2ebec3b0bd2" target="_blank" rel="noopener noreferrer">
+            <span>Abrir NotebookLM en nueva pestaña</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <h3 class="section-heading">Qué usar dentro de NotebookLM</h3>
+      <div class="nlm-grid">
+        <div class="card">
+          <div class="media-badges"><span class="tag-cyan">Repaso activo</span></div>
+          <h4 class="opinion-title" style="margin-bottom:6px;">Hombro Tarjetas</h4>
+          <p class="opinion-body">Úsalo en bloques de 5–10 minutos desde el celular para consolidar proyecciones (Stryker, West Point, Velpeau), variantes labrales y criterios de calidad.</p>
+        </div>
+        <div class="card">
+          <div class="media-badges"><span class="tag-cyan">Autoevaluación</span></div>
+          <h4 class="opinion-title" style="margin-bottom:6px;">Luxación Glenohumeral Quiz</h4>
+          <p class="opinion-body">Ideal para testear retención exacta de porcentajes (recidiva 72% vs. 27%, lesión bipolar 68%, sensibilidad ABER 48%→89%) y detectar puntos ciegos.</p>
+        </div>
+        <div class="card">
+          <div class="media-badges"><span class="tag-amber">Alta exigencia</span></div>
+          <h4 class="opinion-title" style="margin-bottom:6px;">Chat de Comisión Evaluadora</h4>
+          <p class="opinion-body">Simula la ronda de preguntas del 5 de enero. Si necesitas reiniciar el simulacro desde cero, copia el prompt maestro de abajo y pégalo en el chat.</p>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h3 class="section-heading" style="margin-bottom:2px;">Prompt de Simulador de Comisión</h3>
+            <p class="section-sub" style="margin-bottom:0;">Reinicia un examen oral estructurado con evaluación por rúbrica UDP en 1 clic.</p>
+          </div>
+          <button class="btn btn-cyan" id="copyPromptBtn" type="button">Copiar Prompt de Simulador de Comisión</button>
+        </div>
+        <pre class="prompt-preview" id="promptPreview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE FIXED BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bottom-nav-btn active" data-tab="inicio" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="multimedia" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>Multimedia</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="defensa" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Defensa</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="notebooklm" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>NotebookLM</span>
+    </button>
+  </nav>
+
+  <!-- HIDDEN INPUT FOR DIRECT CARD OVERRIDE -->
+  <input type="file" id="overrideFileInput" class="sr-only" accept=".mp3,.wav,.m4a,.mp4,.pdf,audio/*,video/*,application/pdf">
+
+  <!-- MODAL: UPLOAD NEW MATERIAL -->
+  <div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="uploadModalTitle">Subir material local (IndexedDB)</h3>
+        <button class="btn btn-ghost btn-sm" id="closeUploadModalBtn" type="button">Cerrar</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted);">Los archivos se guardan de forma privada y persistente en este navegador (sin subir a ningún servidor).</p>
+
+      <div class="field-group">
+        <label class="field-label" for="uploadCustomTitle">Título opcional (si subes 1 archivo)</label>
+        <input class="text-input" id="uploadCustomTitle" type="text" placeholder="Ej: Grabación práctica propia · 8 min">
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Seleccionar o arrastrar archivos">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <strong style="color:var(--text); font-size:0.95rem;">Arrastra archivos aquí o toca para elegir</strong>
+        <span style="font-size:0.8rem; color:var(--text-muted);">Soporta .mp3, .wav, .m4a, .mp4 y .pdf</span>
+        <input type="file" id="multiUploadInput" class="sr-only" multiple accept=".mp3,.wav,.m4a,.mp4,.pdf,audio/*,video/*,application/pdf">
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PDF VIEWER -->
+  <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-box pdf-modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pdfModalTitle">Visor PDF</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-cyan btn-sm" id="pdfNewTabBtn" href="#" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
+          <a class="btn btn-ghost btn-sm" id="pdfDownloadBtn" href="#" download>Descargar</a>
+          <button class="btn btn-ghost btn-sm" id="closePdfModalBtn" type="button">Cerrar</button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="pdfFrame" title="Documento PDF"></iframe>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-muted);">Si tu navegador móvil no desplaza el PDF incrustado, usa <strong>Abrir aparte</strong> o <strong>Descargar</strong>.</p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. STATIC CATALOG & CLINICAL DEFENSE DATA
+         ========================================================= */
+      const EXAM_TARGET_ISO = '2027-01-05T09:00:00-03:00';
+      const SPEEDS = [1.0, 1.25, 1.5, 1.75, 2.0];
+
+      const PRELOADED_CATALOG = [
+        {
+          id: 'audio-1',
+          title: 'Bankart y Hill-Sachs para tu examen',
+          type: 'audio',
+          duration: '1:29',
+          tag: 'Repaso exprés',
+          src: './media/audio-breve.m4a',
+          fileName: 'audio-breve.m4a',
+          accept: '.mp3,.wav,.m4a,audio/*'
+        },
+        {
+          id: 'audio-2',
+          title: 'Defensa Oral: Lesiones de Bankart y Hill-Sachs',
+          type: 'audio',
+          duration: '17:21',
+          tag: 'Defensa',
+          src: './media/audio-defensa-oral.m4a',
+          fileName: 'audio-defensa-oral.m4a',
+          accept: '.mp3,.wav,.m4a,audio/*'
+        },
+        {
+          id: 'audio-3',
+          title: 'Simulacro de Examen: Bankart y Hill-Sachs',
+          type: 'audio',
+          duration: '18:20',
+          tag: 'Simulacro',
+          src: './media/audio-simulacro.mp4',
+          fileName: 'audio-simulacro.mp4',
+          accept: '.mp3,.wav,.m4a,.mp4,audio/*'
+        },
+        {
+          id: 'audio-4',
+          title: 'Defensa de título: inestabilidad glenohumeral',
+          type: 'audio',
+          duration: '18:37',
+          tag: 'Profundización',
+          src: './media/audio-inestabilidad.m4a',
+          fileName: 'audio-inestabilidad.m4a',
+          accept: '.mp3,.wav,.m4a,audio/*'
+        },
+        {
+          id: 'video-1',
+          title: 'El Diagnóstico de la Lesión Bipolar',
+          type: 'video',
+          duration: '1:41',
+          tag: 'Síntesis visual',
+          src: './media/video-corto-bipolar.mp4',
+          fileName: 'video-corto-bipolar.mp4',
+          accept: '.mp4,video/*'
+        },
+        {
+          id: 'video-2',
+          title: 'Bankart y Hill-Sachs',
+          type: 'video',
+          duration: '8:25',
+          tag: 'Clase completa',
+          src: './media/video-explicativo.mp4',
+          fileName: 'video-explicativo.mp4',
+          accept: '.mp4,video/*'
+        },
+        {
+          id: 'pdf-1',
+          title: 'Presentación enviada (Final, bankarthillsachs.pdf)',
+          type: 'pdf',
+          duration: 'PDF',
+          tag: 'Presentación',
+          src: './media/Final_bankarthillsachs.pdf',
+          fileName: 'Final_bankarthillsachs.pdf',
+          accept: '.pdf,application/pdf'
+        },
+        {
+          id: 'pdf-2',
+          title: 'Rúbrica Examen de Título y Escala de Notas',
+          type: 'pdf',
+          duration: 'PDF',
+          tag: 'Evaluación',
+          src: './media/Rubrica_Examen_Titulo.pdf',
+          fileName: 'Rubrica_Examen_Titulo.pdf',
+          accept: '.pdf,application/pdf'
+        }
+      ];
+
+      const GOLD_NUMBERS = [
+        {
+          label: 'Pico etario y sexo',
+          metric: '16–20 años',
+          detail: '72–74% ocurre en hombres jóvenes (alta demanda funcional y deportiva).'
+        },
+        {
+          label: 'Recidiva por edad',
+          metric: '72% vs. 27%',
+          detail: '72% de recurrencia entre 12–22 años frente a 27% en mayores de 30 años.'
+        },
+        {
+          label: 'Lesión bipolar concomitante',
+          metric: '68%',
+          detail: 'Coexistencia glenoidea + humeral (Bankart sube 59→66%; Hill-Sachs 71→85%).'
+        },
+        {
+          label: 'Rx y puntaje ISIS',
+          metric: '4 / 10 pts',
+          detail: 'La radiografía aporta 4 de 10 pts; West Point subestima defecto real 21% como 18,6%.'
+        },
+        {
+          label: 'Artro-RM en posición ABER',
+          metric: '48% → 89%',
+          detail: 'La abducción + rotación externa casi duplica la sensibilidad para desgarro anteroinferior.'
+        },
+        {
+          label: 'Escala de rúbrica UDP',
+          metric: '3,0→4,0 | 5,0→7,0',
+          detail: '3,0 pts = 4,0 · 4,0 pts = 5,5 · 4,5 pts = 6,3 · 5,0 pts = 7,0.'
+        }
+      ];
+
+      const CRITICAL_OPINION = [
+        {
+          num: 'ARGUMENTO 01 · URGENCIA Y SEGURIDAD',
+          title: 'Serie ortogonal válida sin forzar abducción',
+          body: 'En luxación aguda, el Tecnólogo Médico debe evitar la axial convencional dolorosa y resolver la ortogonalidad con AP verdadera (Grashey), Y escapular (Outlet) y axial de Velpeau. Así se evita forzar la abducción, previniendo reluxación o fractura iatrogénica sin sacrificar precisión diagnóstica.'
+        },
+        {
+          num: 'ARGUMENTO 02 · ALARA Y POSTPROCESO 3D',
+          title: 'Optimización de dosis en jóvenes + 3D "en face"/PICO',
+          body: 'Dado que el pico etario es 16–20 años, aplicar criterio ALARA en TC sin contraste EV (colimación ajustada, modulación de mA, cortes isotrópicos) y entregar de rutina la reconstrucción 3D "en face" con sustracción humeral y cuantificación PICO evita repetir exámenes y define directamente la conducta quirúrgica.'
+        },
+        {
+          num: 'ARGUMENTO 03 · IMPACTO TÉCNICO DIRECTO',
+          title: 'Stryker, West Point y ABER cambian el diagnóstico',
+          body: 'La calidad del posicionamiento es determinante: proyecciones dirigidas (Stryker Notch y West Point) aportan hasta 4 de los 10 puntos del ISIS, y lograr una posición ABER correcta en Artro-RM eleva la sensibilidad del complejo labroligamentoso de 48% a 89%, reduciendo falsos negativos en inestabilidad.'
+        }
+      ];
+
+      const FLASHCARDS = [
+        {
+          category: '1 · Radiografía: Parámetros técnicos',
+          question: '¿Qué parámetros técnicos y criterios de calidad aseguran una radiografía de hombro diagnóstica para inestabilidad?',
+          bullets: [
+            'Rango técnico habitual: 60–72 kV, 25–70 mAs, DFRI 100 cm (100–110 cm axial), foco grueso, bucky en AP/outlet (sin bucky en axial) y filtro boomerang, con colimación estricta a la cintura escapular.',
+            'Uso selectivo de bucky/grilla antidifusora en AP y outlet para preservar contraste en borde glenoideo anteroinferior (sin bucky en proyección axial).',
+            'En AP verdadera (Grashey, rotación posterior 35–45°): espacio articular glenohumeral despejado sin superposición de cabeza humeral sobre glena.'
+          ],
+          takeaway: 'Criterio clave: sin espacio glenohumeral tangencial, las pérdidas óseas sutiles pasan inadvertidas.'
+        },
+        {
+          category: '2 · Proyecciones: Agudo vs. Recidivante',
+          question: '¿Qué serie radiográfica solicitas y ejecutas en una luxación aguda versus una inestabilidad recidivante?',
+          bullets: [
+            'Agudo (Urgencia): Serie trauma de 3 proyecciones ortogonales — AP verdadera (Grashey), lateral en Y escapular (Outlet) y axial modificada de Velpeau (sin retirar cabestrillo ni forzar abducción).',
+            'Recidivante / Estudio dirigido: West Point (borde glenoideo anteroinferior / Bankart óseo) y Stryker Notch (cara posterolateral de cabeza humeral / Hill-Sachs).',
+            'Valor pronóstico: las proyecciones radiográficas aportan 4 de los 10 puntos del puntaje ISIS (pérdida de contorno glenoideo + Hill-Sachs en rotación externa).'
+          ],
+          takeaway: 'Recuerda: West Point puede subestimar un defecto real de 21% como 18,6%, por lo que la TC cuantifica el valor definitivo.'
+        },
+        {
+          category: '3 · TC: Protocolo sin EV y PICO / On-Off-Track',
+          question: '¿Cómo se protocoliza la TC de hombro en inestabilidad y cómo se cuantifican PICO y concepto on-track/off-track?',
+          bullets: [
+            'Adquisición helicoidal SIN contraste EV, decúbito supino, brazo neutro: 120 kV, 200–400 mA modulado, pitch 1, rotación 0,8–1 s, cortes 1,25–2 mm con traslape 50%, filtros óseo y partes blandas (ALARA en jóvenes).',
+            'Postproceso: MPR 3/3 mm + 3D "en face" de la glena con sustracción de la cabeza humeral y plano sagital oblicuo verdadero.',
+            'Método PICO (círculo perfecto sobre glena inferior): % pérdida ósea = (ancho defecto d / diámetro círculo D) × 100.',
+            'Glenoid Track (GT) = 0,83 × D − d. Si el Intervalo de Hill-Sachs (HSI) > GT → lesión OFF-TRACK (engancha, riesgo alto de falla de Bankart aislado).'
+          ],
+          takeaway: 'Pérdida glenoidea crítica/subcrítica (13,5%–20%) o lesión off-track orientan a Latarjet o Remplissage.'
+        },
+        {
+          category: '4 · RM: DP FS y posición ABER',
+          question: '¿Cuál es el protocolo base de RM y por qué la posición ABER en Artro-RM es decisiva?',
+          bullets: [
+            'Secuencias base: DP con supresión grasa (DP FS) en axial, coronal oblicuo y sagital oblicuo (alta sensibilidad para edema óseo en Hill-Sachs y desgarro labral) + T1 sagital/coronal para médula ósea y trofismo muscular.',
+            'Artro-RM directa (gadolinio diluido intraarticular): distiende la cápsula y delinea desgarros labroligamentosos en inestabilidad crónica.',
+            'Posición ABER (Abducción 90° + Rotación Externa): tensa la banda anterior del ligamento glenohumeral inferior (IGHL), abriendo desgarros ocultos del labrum anteroinferior.',
+            'Impacto diagnóstico: aumenta la sensibilidad de 48% (posición neutra) a 89%.'
+          ],
+          takeaway: 'Educación previa al paciente en ABER reduce artefactos por movimiento y evita repetir la serie.'
+        },
+        {
+          category: '5 · Variantes labrales: Bankart vs. Perthes vs. ALPSA',
+          question: '¿Cómo diferencias en RM/Artro-RM una lesión de Bankart clásica, Perthes y ALPSA?',
+          bullets: [
+            'Bankart clásico: avulsión del labrum anteroinferior (3–6 h) CON ruptura completa del periostio escapular anterior (puede ser fibroso o Bankart óseo).',
+            'Lesión de Perthes: desgarro del labrum anteroinferior CON periostio escapular intacto y labrum en posición anatómica (fácil falso negativo sin ABER).',
+            'ALPSA (Anterior Labroligamentous Periosteal Sleeve Avulsion): labrum avulsionado desplazado medialmente e inferiormente, enrollado en el cuello escapular con periostio intacto pero despegado (típico de luxación recidivante).'
+          ],
+          takeaway: 'Regla rápida: Bankart = periostio roto; Perthes = periostio intacto in situ; ALPSA = periostio intacto + labrum medializado.'
+        },
+        {
+          category: '6 · Caso clínico: Varón 25 años',
+          question: 'Varón de 25 años con 3 episodios de luxación anterior traumática. ¿Cuál es la ruta imagenológica racional?',
+          bullets: [
+            'Paso 1 (Rx): AP verdadera + Y escapular + West Point y Stryker Notch para confirmar reducción, buscar defecto bipolar (68% de coexistencia) y calcular puntaje ISIS (Rx aporta 4/10 pts).',
+            'Paso 2 (TC sin EV con 3D "en face"): cuantificar % de pérdida ósea glenoidea (PICO) y calcular Glenoid Track (on-track vs. off-track) para planificación quirúrgica.',
+            'Paso 3 (Artro-RM con ABER): evaluar integridad labroligamentosa (Bankart/ALPSA/Perthes), cápsula y manguito rotador (sensibilidad 48%→89% en ABER).',
+            'Riesgo clínico: por edad joven y recurrencia (72% en 12–22 años), requiere caracterización bipolar completa antes de decidir Bankart artroscópico vs. Latarjet/Remplissage.'
+          ],
+          takeaway: 'Secuencia lógica: Rx (tamizaje/ISIS) → TC 3D (cuantificación ósea) → Artro-RM + ABER (partes blandas).'
+        },
+        {
+          category: '7 · Opinión Personal Crítica (0,50 pts)',
+          question: '¿Cómo defiendes tu postura crítica profesional desde el rol del Tecnólogo Médico en menos de 60 segundos?',
+          bullets: [
+            '1) Seguridad en urgencia: asegurar ortogonalidad real usando Velpeau/Outlet sin forzar abducción dolorosa.',
+            '2) Protección radiológica y valor agregado: aplicar ALARA en población de 16–20 años y entregar reconstrucciones 3D "en face" + medición PICO estandarizadas desde la adquisición.',
+            '3) Precisión dependiente del operador: ejecutar rigurosamente Stryker, West Point y posicionamiento ABER en Artro-RM transforma un examen equívoco en diagnóstico definitivo.'
+          ],
+          takeaway: 'Cierra enfatizando que el Tecnólogo Médico no solo adquiere imágenes: condiciona la decisión quirúrgica.'
+        },
+        {
+          category: '8 · Control de Daños: Errata "en face"',
+          question: 'Al llegar a la diapositiva 14 aparece escrito "En fase". ¿Cómo lo resuelves frente a la comisión?',
+          bullets: [
+            'Pronuncia con total naturalidad: "En esta reconstrucción 3D en vista en face —de frente a la superficie glenoidea— aplicamos el método PICO..."',
+            'Si la comisión lo consulta, responde en una frase: "Efectivamente corresponde al término anatómico en face; se deslizó un error tipográfico al editar la lámina".',
+            'Aplica la misma solvencia para "axial o Velpeau" (tipeado como "axial 0 Velpeau") y el orden alfabético de Laur (2025) en referencias.'
+          ],
+          takeaway: 'Corregirlo verbalmente con aplomo demuestra dominio real y desactiva cualquier descuento por comprensión.'
+        }
+      ];
+
+      const SIMULATOR_PROMPT = `Actúa como una Comisión Evaluadora exigente de 3 académicos de Tecnología Médica (Universidad Diego Portales) evaluando el Examen de Título de Lon Vicencio Guzmán sobre "Lesión de Bankart y lesión de Hill-Sachs".
+
+REGLAS DEL SIMULACRO:
+1. Hazme UNA pregunta por turno (máximo 6 preguntas en total), cubriendo:
+   - Radiografía (parámetros técnicos, serie trauma con Velpeau/Outlet, West Point, Stryker Notch e ISIS).
+   - TC sin contraste EV (protocolo ALARA en jóvenes, reconstrucción 3D "en face", método PICO y on-track/off-track).
+   - RM / Artro-RM (secuencias DP FS, posición ABER 48%→89%, diferencias Bankart vs. Perthes vs. ALPSA).
+   - Caso clínico de inestabilidad recidivante y decisión diagnóstica.
+   - Opinión personal crítica desde el rol del Tecnólogo Médico (0,50 pts).
+2. Evalúa cada respuesta mía usando la rúbrica UDP (escala 1,0 a 5,0 pts, donde 3,0=4,0; 4,0=5,5; 4,5=6,3; 5,0=7,0).
+3. Después de cada respuesta dame: (a) Puntaje parcial estimado, (b) 2 aciertos concretos, (c) 1 corrección técnica o precisión terminológica (por ejemplo "vista en face", cifras exactas o ALARA), y luego pasa a la siguiente pregunta.
+4. Al final de las 6 preguntas, entrega mi nota final proyectada (escala 1,0 a 7,0) y mis 3 prioridades de mejora para el 5 de enero de 2027.
+
+Comienza ahora presentando brevemente a la comisión y haciendo la Pregunta 1.`;
+
+      /* =========================================================
+         2. STORAGE & INDEXEDDB HELPERS
+         ========================================================= */
+      const LS_KEYS = {
+        studied: 'lon_bhs_studied_v1',
+        positions: 'lon_bhs_positions_v1',
+        rate: 'lon_bhs_rate_v1',
+        lastPlayed: 'lon_bhs_last_played_v1'
+      };
+
+      const Store = {
+        get(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (_) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (_) { /* ignore storage quota/private mode */ }
+        }
+      };
+
+      const MediaDB = {
+        dbName: 'LonExamenTituloDB',
+        storeName: 'mediaFiles',
+        dbPromise: null,
+        open() {
+          if (this.dbPromise) return this.dbPromise;
+          this.dbPromise = new Promise((resolve, reject) => {
+            if (!('indexedDB' in window)) {
+              reject(new Error('IndexedDB no disponible'));
+              return;
+            }
+            const req = indexedDB.open(this.dbName, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(this.storeName)) {
+                db.createObjectStore(this.storeName, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          return this.dbPromise;
+        },
+        async getAll() {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(this.storeName, 'readonly');
+            const req = tx.objectStore(this.storeName).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        },
+        async put(record) {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(this.storeName, 'readwrite');
+            tx.objectStore(this.storeName).put(record);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        },
+        async remove(id) {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(this.storeName, 'readwrite');
+            tx.objectStore(this.storeName).delete(id);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+      };
+
+      /* =========================================================
+         3. APPLICATION STATE
+         ========================================================= */
+      const state = {
+        activeTab: 'inicio',
+        activeFilter: 'todos',
+        studied: Store.get(LS_KEYS.studied, {}),
+        positions: Store.get(LS_KEYS.positions, {}),
+        playbackRate: Number(Store.get(LS_KEYS.rate, 1.0)) || 1.0,
+        lastPlayed: Store.get(LS_KEYS.lastPlayed, null),
+        preloadedStatus: {}, // id -> 'ready' | 'missing'
+        localOverrides: {},  // preloaded id -> { url, fileName, size, mimeType }
+        uploadedItems: [],   // user-uploaded items with blob urls
+        overrideTargetId: null,
+        fcIndex: 0,
+        fcFlipped: false,
+        timerSeconds: 60,
+        timerRunning: false,
+        timerInterval: null
+      };
+
+      /* =========================================================
+         4. UTILITIES
+         ========================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const s = Math.floor(sec);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${m}:${pad(r)}`;
+      }
+
+      function inferType(file) {
+        const name = (file.name || '').toLowerCase();
+        const mime = (file.type || '').toLowerCase();
+        if (mime.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac)$/.test(name)) return 'audio';
+        if (mime.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/.test(name)) return 'video';
+        if (mime === 'application/pdf' || /\.pdf$/.test(name)) return 'pdf';
+        return null;
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '';
+        const mb = bytes / (1024 * 1024);
+        return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getAllCatalogItems() {
+        const preloaded = PRELOADED_CATALOG.map((item) => {
+          const override = state.localOverrides[item.id];
+          return {
+            ...item,
+            isPreloaded: true,
+            isUploaded: false,
+            hasOverride: Boolean(override),
+            resolvedSrc: override ? override.url : item.src,
+            resolvedFileName: override ? override.fileName : item.fileName,
+            status: override ? 'ready' : (state.preloadedStatus[item.id] || 'ready')
+          };
+        });
+        const uploaded = state.uploadedItems.map((u) => ({
+          ...u,
+          isPreloaded: false,
+          isUploaded: true,
+          hasOverride: false,
+          resolvedSrc: u.url,
+          resolvedFileName: u.fileName,
+          status: 'ready'
+        }));
+        return [...preloaded, ...uploaded];
+      }
+
+      function playChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } catch (_) { /* ignore audio context block */ }
+      }
+
+      /* =========================================================
+         5. COUNTDOWN & GLOBAL PROGRESS
+         ========================================================= */
+      function updateCountdown() {
+        const target = new Date(EXAM_TARGET_ISO).getTime();
+        const diff = target - Date.now();
+        const grid = document.getElementById('countdownGrid');
+        if (diff <= 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:10px; color:var(--amber); font-weight:700;">¡Hoy es tu Defensa de Título! Mucho éxito, Lon.</div>`;
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      }
+
+      function updateProgressUI() {
+        const items = getAllCatalogItems();
+        const total = items.length;
+        const done = items.filter((i) => Boolean(state.studied[i.id])).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById('progressRatio').textContent = `${done} / ${total} estudiados`;
+        document.getElementById('progressPct').textContent = `${pct}%`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressBar').setAttribute('aria-valuenow', String(pct));
+        document.getElementById('progressStatusText').textContent =
+          pct === 100 ? 'Catálogo completo revisado' :
+          pct >= 50 ? 'Buen ritmo · afina detalles en Defensa' :
+          'Marca cada recurso como estudiado';
+
+        const byType = (type) => {
+          const group = items.filter((i) => i.type === type);
+          const groupDone = group.filter((i) => state.studied[i.id]).length;
+          return `${groupDone}/${group.length}`;
+        };
+
+        document.getElementById('progressBreakdown').innerHTML = `
+          <span>Audios: <strong>${byType('audio')}</strong></span>
+          <span>Videos: <strong>${byType('video')}</strong></span>
+          <span>PDFs: <strong>${byType('pdf')}</strong></span>
+          <span>Subidos: <strong>${state.uploadedItems.length}</strong></span>
+        `;
+
+        // Update filter pill counts
+        document.getElementById('count-todos').textContent = total;
+        document.getElementById('count-audio').textContent = items.filter((i) => i.type === 'audio').length;
+        document.getElementById('count-video').textContent = items.filter((i) => i.type === 'video').length;
+        document.getElementById('count-pdf').textContent = items.filter((i) => i.type === 'pdf').length;
+        document.getElementById('count-subidos').textContent = state.uploadedItems.length;
+
+        updateResumeCard();
+      }
+
+      function updateResumeCard() {
+        const items = getAllCatalogItems();
+        let targetItem = null;
+        if (state.lastPlayed) {
+          targetItem = items.find((i) => i.id === state.lastPlayed);
+        }
+        const tagEl = document.getElementById('resumeTag');
+        const titleEl = document.getElementById('resumeTitle');
+        const metaEl = document.getElementById('resumeMeta');
+        const btnEl = document.getElementById('resumeActionBtn');
+
+        if (targetItem) {
+          const saved = state.positions[targetItem.id];
+          const sec = saved && saved.time ? saved.time : 0;
+          tagEl.textContent = sec > 2 ? `En ${formatTime(sec)}` : targetItem.tag;
+          titleEl.textContent = targetItem.title;
+          metaEl.textContent = sec > 2
+            ? `Quedaste en el minuto ${formatTime(sec)}. Toca para ir directo a este recurso.`
+            : 'Último recurso abierto en este dispositivo.';
+          btnEl.textContent = 'Retomar ahora';
+          btnEl.onclick = () => {
+            switchTab('multimedia');
+            setFilter('todos');
+            requestAnimationFrame(() => {
+              const card = document.querySelector(`[data-card-id="${targetItem.id}"]`);
+              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+          };
+        } else {
+          tagEl.textContent = 'Inicio rápido';
+          titleEl.textContent = 'Bankart y Hill-Sachs para tu examen (1:29)';
+          metaEl.textContent = 'Comienza por el repaso exprés o sube tus propios audios/PDFs locales.';
+          btnEl.textContent = 'Abrir Multimedia';
+          btnEl.onclick = () => switchTab('multimedia');
+        }
+      }
+
+      /* =========================================================
+         6. PRELOADED MEDIA AVAILABILITY CHECK
+         ========================================================= */
+      async function probePreloadedFiles() {
+        const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+        if (!isHttp) {
+          // On file:// protocol, fetch() is blocked by CORS; audio/video will fallback via error events.
+          PRELOADED_CATALOG.forEach((item) => {
+            if (!state.preloadedStatus[item.id]) state.preloadedStatus[item.id] = 'ready';
+          });
+          return;
+        }
+
+        await Promise.all(
+          PRELOADED_CATALOG.map(async (item) => {
+            if (state.localOverrides[item.id]) {
+              state.preloadedStatus[item.id] = 'ready';
+              return;
+            }
+            try {
+              const res = await fetch(item.src, { method: 'HEAD', cache: 'no-store' });
+              const ct = (res.headers.get('content-type') || '').toLowerCase();
+              if (res.ok && !ct.includes('text/html')) {
+                state.preloadedStatus[item.id] = 'ready';
+              } else {
+                state.preloadedStatus[item.id] = 'missing';
+              }
+            } catch (_) {
+              state.preloadedStatus[item.id] = 'missing';
+            }
+          })
+        );
+      }
+
+      /* =========================================================
+         7. MULTIMEDIA RENDERING & ACTIVE STUDY PLAYER
+         ========================================================= */
+      function pauseAllOtherMedia(currentEl) {
+        document.querySelectorAll('audio, video').forEach((el) => {
+          if (el !== currentEl && !el.paused) {
+            el.pause();
+          }
+        });
+      }
+
+      function saveMediaPosition(id, currentTime, duration) {
+        if (!Number.isFinite(currentTime)) return;
+        state.positions[id] = {
+          time: Math.floor(currentTime),
+          duration: Number.isFinite(duration) ? Math.floor(duration) : 0,
+          updatedAt: Date.now()
+        };
+        Store.set(LS_KEYS.positions, state.positions);
+      }
+
+      function renderMediaCatalog() {
+        const grid = document.getElementById('mediaGrid');
+        const items = getAllCatalogItems().filter((item) => {
+          if (state.activeFilter === 'todos') return true;
+          if (state.activeFilter === 'subidos') return item.isUploaded;
+          return item.type === state.activeFilter;
+        });
+
+        if (items.length === 0) {
+          grid.innerHTML = `
+            <div class="card" style="grid-column:1/-1; text-align:center; padding:28px 16px;">
+              <p style="color:var(--text-muted); margin-bottom:12px;">
+                ${state.activeFilter === 'subidos'
+                  ? 'Aún no has subido archivos locales a IndexedDB.'
+                  : 'No hay recursos en esta categoría.'}
+              </p>
+              <button class="btn btn-cyan" type="button" id="emptyUploadBtn">+ Subir material ahora</button>
+            </div>
+          `;
+          const btn = document.getElementById('emptyUploadBtn');
+          if (btn) btn.addEventListener('click', openUploadModal);
+          return;
+        }
+
+        grid.innerHTML = items.map((item) => buildMediaCardHTML(item)).join('');
+        attachMediaCardEvents(items);
+      }
+
+      function buildMediaCardHTML(item) {
+        const isStudied = Boolean(state.studied[item.id]);
+        const typeLabel = item.type === 'audio' ? 'AUDIO' : item.type === 'video' ? 'VIDEO' : 'PDF';
+        const savedPos = state.positions[item.id];
+        const resumeHint = savedPos && savedPos.time > 2 ? `Retomar en ${formatTime(savedPos.time)}` : '';
+
+        let bodyHTML = '';
+        if (item.status === 'missing' && !item.hasOverride) {
+          bodyHTML = `
+            <div class="missing-box">
+              <p class="missing-text">Archivo aún no colocado en la carpeta del sitio:</p>
+              <div class="missing-path">${escapeHtml(item.src)}</div>
+              <button class="btn btn-cyan" type="button" data-action="load-local" data-id="${escapeHtml(item.id)}">
+                Cargar archivo local aquí
+              </button>
+            </div>
+          `;
+        } else if (item.type === 'audio' || item.type === 'video') {
+          const mediaTag = item.type === 'video'
+            ? `<div class="video-stage"><video playsinline preload="metadata" src="${escapeHtml(item.resolvedSrc)}" data-media-el="${escapeHtml(item.id)}"></video></div>`
+            : `<audio preload="metadata" src="${escapeHtml(item.resolvedSrc)}" data-media-el="${escapeHtml(item.id)}"></audio>`;
+
+          const speedButtons = SPEEDS.map((spd) => `
+            <button type="button" class="speed-btn ${state.playbackRate === spd ? 'active' : ''}" data-speed="${spd}" data-id="${escapeHtml(item.id)}">${spd.toFixed(spd % 1 === 0 ? 1 : (spd * 100 % 10 === 0 ? 1 : 2))}x</button>
+          `).join('');
+
+          bodyHTML = `
+            <div class="player-shell" data-player-shell="${escapeHtml(item.id)}">
+              ${mediaTag}
+              <div class="seek-row">
+                <input type="range" class="media-seek" min="0" max="1000" value="0" aria-label="Progreso de reproducción" data-seek="${escapeHtml(item.id)}">
+                <div class="time-row">
+                  <span data-cur-time="${escapeHtml(item.id)}">0:00</span>
+                  <span class="resume-pill" data-resume-lbl="${escapeHtml(item.id)}">${escapeHtml(resumeHint)}</span>
+                  <span data-dur-time="${escapeHtml(item.id)}">${escapeHtml(item.duration || '--:--')}</span>
+                </div>
+              </div>
+              <div class="transport-row">
+                <button class="transport-btn" type="button" data-skip="-10" data-id="${escapeHtml(item.id)}" aria-label="Retroceder 10 segundos">-10s</button>
+                <button class="transport-btn play-main" type="button" data-play="${escapeHtml(item.id)}" aria-label="Reproducir o pausar">Reproducir</button>
+                <button class="transport-btn" type="button" data-skip="10" data-id="${escapeHtml(item.id)}" aria-label="Adelantar 10 segundos">+10s</button>
+              </div>
+              <div class="speed-row">
+                <div class="speed-group">${speedButtons}</div>
+                ${item.type === 'video' ? `<button class="btn btn-ghost btn-sm" type="button" data-fullscreen="${escapeHtml(item.id)}">Pantalla completa</button>` : ''}
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHTML = `
+            <div class="pdf-box">
+              <button class="btn btn-primary" type="button" data-view-pdf="${escapeHtml(item.id)}">Ver PDF</button>
+              <a class="btn btn-cyan" href="${escapeHtml(item.resolvedSrc)}" download="${escapeHtml(item.resolvedFileName)}">Descargar PDF</a>
+              ${item.isPreloaded && !item.hasOverride && location.protocol === 'file:'
+                ? `<button class="btn btn-ghost btn-sm" style="flex:1 1 100%;" type="button" data-action="load-local" data-id="${escapeHtml(item.id)}">Cargar archivo local aquí</button>`
+                : ''}
+            </div>
+          `;
+        }
+
+        const localBadge = (item.isUploaded || item.hasOverride)
+          ? `<span class="tag-success">Local · IndexedDB</span>`
+          : '';
+
+        const footerActions = [];
+        if (item.status === 'ready' && item.type !== 'pdf') {
+          footerActions.push(`<a class="btn btn-ghost btn-sm" href="${escapeHtml(item.resolvedSrc)}" download="${escapeHtml(item.resolvedFileName)}">Descargar</a>`);
+        }
+        if (item.isUploaded) {
+          footerActions.push(`<button class="btn btn-danger btn-sm" type="button" data-delete-local="${escapeHtml(item.id)}">Eliminar</button>`);
+        } else if (item.hasOverride) {
+          footerActions.push(`<button class="btn btn-danger btn-sm" type="button" data-delete-local="${escapeHtml(item.id)}">Quitar local</button>`);
+        }
+
+        return `
+          <article class="media-card ${isStudied ? 'is-studied' : ''}" data-card-id="${escapeHtml(item.id)}">
+            <div class="media-card-top">
+              <div style="min-width:0;">
+                <div class="media-badges">
+                  <span class="tag-muted">${typeLabel} · ${escapeHtml(item.duration || formatBytes(item.size) || 'Archivo')}</span>
+                  <span class="tag-cyan">${escapeHtml(item.tag || 'Material')}</span>
+                  ${localBadge}
+                </div>
+                <h3 class="media-title">${escapeHtml(item.title)}</h3>
+              </div>
+              <label class="studied-toggle ${isStudied ? 'checked' : ''}" data-studied-lbl="${escapeHtml(item.id)}">
+                <input type="checkbox" data-studied-chk="${escapeHtml(item.id)}" ${isStudied ? 'checked' : ''}>
+                <span>Estudiado</span>
+              </label>
+            </div>
+            ${bodyHTML}
+            ${footerActions.length ? `<div class="media-footer">${footerActions.join('')}</div>` : ''}
+          </article>
+        `;
+      }
+
+      function attachMediaCardEvents(items) {
+        const grid = document.getElementById('mediaGrid');
+
+        // Studied checkbox (updates DOM in-place without destroying playing media)
+        grid.querySelectorAll('[data-studied-chk]').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const id = chk.getAttribute('data-studied-chk');
+            state.studied[id] = chk.checked;
+            Store.set(LS_KEYS.studied, state.studied);
+            const card = grid.querySelector(`[data-card-id="${id}"]`);
+            const lbl = grid.querySelector(`[data-studied-lbl="${id}"]`);
+            if (card) card.classList.toggle('is-studied', chk.checked);
+            if (lbl) lbl.classList.toggle('checked', chk.checked);
+            updateProgressUI();
+          });
+        });
+
+        // Missing file -> Load local here
+        grid.querySelectorAll('[data-action="load-local"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const target = PRELOADED_CATALOG.find((x) => x.id === id);
+            state.overrideTargetId = id;
+            const input = document.getElementById('overrideFileInput');
+            input.accept = target ? target.accept : '.mp3,.wav,.m4a,.mp4,.pdf';
+            input.value = '';
+            input.click();
+          });
+        });
+
+        // Delete local file or local override
+        grid.querySelectorAll('[data-delete-local]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-delete-local');
+            await removeLocalFile(id);
+          });
+        });
+
+        // View PDF modal
+        grid.querySelectorAll('[data-view-pdf]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-view-pdf');
+            const item = items.find((x) => x.id === id);
+            if (!item) return;
+            openPdfModal(item);
+          });
+        });
+
+        // Audio / Video Players
+        items.forEach((item) => {
+          if ((item.type !== 'audio' && item.type !== 'video') || item.status === 'missing') return;
+          const media = grid.querySelector(`[data-media-el="${item.id}"]`);
+          if (!media) return;
+
+          const playBtn = grid.querySelector(`[data-play="${item.id}"]`);
+          const seekEl = grid.querySelector(`[data-seek="${item.id}"]`);
+          const curTimeEl = grid.querySelector(`[data-cur-time="${item.id}"]`);
+          const durTimeEl = grid.querySelector(`[data-dur-time="${item.id}"]`);
+          const resumeLbl = grid.querySelector(`[data-resume-lbl="${item.id}"]`);
+          const speedBtns = grid.querySelectorAll(`.speed-btn[data-id="${item.id}"]`);
+          const skipBtns = grid.querySelectorAll(`[data-skip][data-id="${item.id}"]`);
+          const fsBtn = grid.querySelector(`[data-fullscreen="${item.id}"]`);
+
+          let isSeeking = false;
+          let lastSavedSec = -1;
+          let restored = false;
+
+          media.playbackRate = state.playbackRate;
+
+          // If local file in ./media/ fails to load (e.g. file:// or missing), gracefully switch to clean fallback card
+          media.addEventListener('error', () => {
+            if (item.isPreloaded && !item.hasOverride) {
+              state.preloadedStatus[item.id] = 'missing';
+              renderMediaCatalog();
+            }
+          });
+
+          media.addEventListener('loadedmetadata', () => {
+            if (Number.isFinite(media.duration) && media.duration > 0) {
+              durTimeEl.textContent = formatTime(media.duration);
+              const saved = state.positions[item.id];
+              if (!restored && saved && saved.time > 2 && saved.time < media.duration - 3) {
+                restored = true;
+                try {
+                  media.currentTime = saved.time;
+                  curTimeEl.textContent = formatTime(saved.time);
+                  seekEl.value = String(Math.round((saved.time / media.duration) * 1000));
+                } catch (_) { /* ignore */ }
+              }
+            }
+          });
+
+          media.addEventListener('play', () => {
+            pauseAllOtherMedia(media);
+            media.playbackRate = state.playbackRate;
+            playBtn.textContent = 'Pausar';
+            state.lastPlayed = item.id;
+            Store.set(LS_KEYS.lastPlayed, item.id);
+            if (resumeLbl) resumeLbl.textContent = `${state.playbackRate}x`;
+            updateResumeCard();
+          });
+
+          media.addEventListener('pause', () => {
+            playBtn.textContent = 'Reproducir';
+            saveMediaPosition(item.id, media.currentTime, media.duration);
+            if (resumeLbl && media.currentTime > 2) {
+              resumeLbl.textContent = `Guardado ${formatTime(media.currentTime)}`;
+            }
+            updateResumeCard();
+          });
+
+          media.addEventListener('ended', () => {
+            playBtn.textContent = 'Reproducir';
+            saveMediaPosition(item.id, 0, media.duration);
+            if (resumeLbl) resumeLbl.textContent = 'Finalizado';
+          });
+
+          media.addEventListener('timeupdate', () => {
+            if (isSeeking || !Number.isFinite(media.duration) || media.duration <= 0) return;
+            curTimeEl.textContent = formatTime(media.currentTime);
+            seekEl.value = String(Math.round((media.currentTime / media.duration) * 1000));
+            const sec = Math.floor(media.currentTime);
+            if (Math.abs(sec - lastSavedSec) >= 2) {
+              lastSavedSec = sec;
+              saveMediaPosition(item.id, media.currentTime, media.duration);
+            }
+          });
+
+          playBtn.addEventListener('click', () => {
+            if (media.paused) {
+              media.play().catch(() => showToast('Toca nuevamente para iniciar la reproducción'));
+            } else {
+              media.pause();
+            }
+          });
+
+          skipBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const delta = Number(btn.getAttribute('data-skip')) || 0;
+              const dur = Number.isFinite(media.duration) ? media.duration : Infinity;
+              media.currentTime = Math.max(0, Math.min(dur, media.currentTime + delta));
+              curTimeEl.textContent = formatTime(media.currentTime);
+              saveMediaPosition(item.id, media.currentTime, media.duration);
+            });
+          });
+
+          seekEl.addEventListener('input', () => {
+            isSeeking = true;
+            if (Number.isFinite(media.duration) && media.duration > 0) {
+              const targetTime = (Number(seekEl.value) / 1000) * media.duration;
+              curTimeEl.textContent = formatTime(targetTime);
+            }
+          });
+
+          seekEl.addEventListener('change', () => {
+            if (Number.isFinite(media.duration) && media.duration > 0) {
+              media.currentTime = (Number(seekEl.value) / 1000) * media.duration;
+              saveMediaPosition(item.id, media.currentTime, media.duration);
+            }
+            isSeeking = false;
+          });
+
+          speedBtns.forEach((sBtn) => {
+            sBtn.addEventListener('click', () => {
+              const rate = Number(sBtn.getAttribute('data-speed')) || 1.0;
+              state.playbackRate = rate;
+              Store.set(LS_KEYS.rate, rate);
+              media.playbackRate = rate;
+              // Sync speed highlight across all cards
+              document.querySelectorAll('.speed-btn').forEach((b) => {
+                b.classList.toggle('active', Number(b.getAttribute('data-speed')) === rate);
+              });
+              document.querySelectorAll('audio, video').forEach((el) => {
+                el.playbackRate = rate;
+              });
+              if (resumeLbl && !media.paused) resumeLbl.textContent = `${rate}x`;
+              showToast(`Velocidad ${rate}x`);
+            });
+          });
+
+          if (fsBtn) {
+            fsBtn.addEventListener('click', () => {
+              if (media.requestFullscreen) media.requestFullscreen();
+              else if (media.webkitEnterFullscreen) media.webkitEnterFullscreen();
+            });
+          }
+        });
+      }
+
+      /* =========================================================
+         8. INDEXEDDB LOCAL UPLOADS & OVERRIDES
+         ========================================================= */
+      async function hydrateLocalFiles() {
+        try {
+          const records = await MediaDB.getAll();
+          state.localOverrides = {};
+          state.uploadedItems = [];
+
+          records.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+          records.forEach((rec) => {
+            if (!rec.blob) return;
+            const url = URL.createObjectURL(rec.blob);
+            if (rec.isOverride) {
+              state.localOverrides[rec.id] = {
+                url,
+                fileName: rec.fileName,
+                size: rec.size,
+                mimeType: rec.mimeType
+              };
+            } else {
+              state.uploadedItems.push({
+                id: rec.id,
+                title: rec.title,
+                type: rec.type,
+                tag: 'Subido',
+                duration: rec.type === 'pdf' ? 'PDF' : formatBytes(rec.size),
+                fileName: rec.fileName,
+                size: rec.size,
+                mimeType: rec.mimeType,
+                url
+              });
+            }
+          });
+        } catch (err) {
+          console.warn('IndexedDB unavailable:', err);
+        }
+      }
+
+      async function saveUploadedFiles(fileList, customTitle) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        let savedCount = 0;
+
+        for (const file of files) {
+          const type = inferType(file);
+          if (!type) {
+            showToast(`Formato no soportado: ${file.name}`);
+            continue;
+          }
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+          const title = (files.length === 1 && customTitle && customTitle.trim()) ? customTitle.trim() : cleanName;
+          const id = `upload-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+          const record = {
+            id,
+            isOverride: false,
+            title,
+            type,
+            fileName: file.name,
+            mimeType: file.type || '',
+            size: file.size,
+            blob: file,
+            createdAt: Date.now()
+          };
+
+          await MediaDB.put(record);
+          const url = URL.createObjectURL(file);
+          state.uploadedItems.unshift({
+            id,
+            title,
+            type,
+            tag: 'Subido',
+            duration: type === 'pdf' ? 'PDF' : formatBytes(file.size),
+            fileName: file.name,
+            size: file.size,
+            mimeType: file.type || '',
+            url
+          });
+          savedCount++;
+        }
+
+        if (savedCount > 0) {
+          updateProgressUI();
+          renderMediaCatalog();
+          closeUploadModal();
+          switchTab('multimedia');
+          showToast(savedCount === 1 ? 'Archivo guardado localmente' : `${savedCount} archivos guardados`);
+        }
+      }
+
+      async function saveOverrideFile(targetId, file) {
+        if (!targetId || !file) return;
+        const record = {
+          id: targetId,
+          isOverride: true,
+          fileName: file.name,
+          mimeType: file.type || '',
+          size: file.size,
+          blob: file,
+          createdAt: Date.now()
+        };
+        await MediaDB.put(record);
+        if (state.localOverrides[targetId] && state.localOverrides[targetId].url) {
+          URL.revokeObjectURL(state.localOverrides[targetId].url);
+        }
+        state.localOverrides[targetId] = {
+          url: URL.createObjectURL(file),
+          fileName: file.name,
+          size: file.size,
+          mimeType: file.type || ''
+        };
+        state.preloadedStatus[targetId] = 'ready';
+        updateProgressUI();
+        renderMediaCatalog();
+        showToast('Archivo local vinculado y guardado');
+      }
+
+      async function removeLocalFile(id) {
+        await MediaDB.remove(id);
+        if (state.localOverrides[id]) {
+          URL.revokeObjectURL(state.localOverrides[id].url);
+          delete state.localOverrides[id];
+          await probePreloadedFiles();
+          showToast('Archivo local desvinculado');
+        } else {
+          const idx = state.uploadedItems.findIndex((u) => u.id === id);
+          if (idx !== -1) {
+            URL.revokeObjectURL(state.uploadedItems[idx].url);
+            state.uploadedItems.splice(idx, 1);
+          }
+          delete state.studied[id];
+          Store.set(LS_KEYS.studied, state.studied);
+          showToast('Archivo eliminado');
+        }
+        updateProgressUI();
+        renderMediaCatalog();
+      }
+
+      /* =========================================================
+         9. DEFENSA MODULE (GOLD NUMBERS, OPINION, FLASHCARDS)
+         ========================================================= */
+      function renderDefensaStatic() {
+        document.getElementById('goldGrid').innerHTML = GOLD_NUMBERS.map((g) => `
+          <div class="gold-card">
+            <span class="gold-label">${escapeHtml(g.label)}</span>
+            <span class="gold-metric">${escapeHtml(g.metric)}</span>
+            <span class="gold-detail">${escapeHtml(g.detail)}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('opinionGrid').innerHTML = CRITICAL_OPINION.map((op) => `
+          <div class="opinion-card">
+            <span class="opinion-num">${escapeHtml(op.num)}</span>
+            <h4 class="opinion-title">${escapeHtml(op.title)}</h4>
+            <p class="opinion-body">${escapeHtml(op.body)}</p>
+          </div>
+        `).join('');
+
+        document.getElementById('promptPreview').textContent = SIMULATOR_PROMPT;
+      }
+
+      function renderFlashcard() {
+        const card = FLASHCARDS[state.fcIndex];
+        document.getElementById('fcCounter').textContent = `Tarjeta ${state.fcIndex + 1} / ${FLASHCARDS.length}`;
+        document.getElementById('fcCategory').textContent = card.category;
+        document.getElementById('fcCategoryBack').textContent = card.category;
+        document.getElementById('fcQuestion').textContent = card.question;
+        document.getElementById('fcAnswerList').innerHTML = card.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+        document.getElementById('fcTakeaway').textContent = card.takeaway;
+
+        const fcEl = document.getElementById('fcCard');
+        fcEl.classList.toggle('flipped', state.fcFlipped);
+      }
+
+      function updateTimerDisplay() {
+        const sec = state.timerSeconds;
+        const readout = document.getElementById('timerReadout');
+        const fill = document.getElementById('timerBarFill');
+        const toggleBtn = document.getElementById('timerToggleBtn');
+
+        readout.textContent = `00:${String(sec).padStart(2, '0')}`;
+        if (sec === 60) readout.textContent = '01:00';
+
+        readout.classList.remove('warn', 'critical');
+        fill.style.width = `${(sec / 60) * 100}%`;
+
+        if (sec <= 10) {
+          readout.classList.add('critical');
+          fill.style.background = 'var(--danger)';
+        } else if (sec <= 20) {
+          readout.classList.add('warn');
+          fill.style.background = 'var(--amber)';
+        } else {
+          fill.style.background = 'var(--cyan)';
+        }
+
+        toggleBtn.textContent = state.timerRunning ? 'Pausar' : (sec === 0 ? 'Reiniciar' : 'Iniciar 60s');
+      }
+
+      function stopTimer() {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        state.timerRunning = false;
+        updateTimerDisplay();
+      }
+
+      function resetTimer() {
+        stopTimer();
+        state.timerSeconds = 60;
+        updateTimerDisplay();
+      }
+
+      function toggleTimer() {
+        if (state.timerRunning) {
+          stopTimer();
+          return;
+        }
+        if (state.timerSeconds <= 0) state.timerSeconds = 60;
+        state.timerRunning = true;
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds--;
+          if (state.timerSeconds <= 0) {
+            state.timerSeconds = 0;
+            stopTimer();
+            playChime();
+            showToast('¡Tiempo cumplido! 60 segundos');
+          } else {
+            updateTimerDisplay();
+          }
+        }, 1000);
+      }
+
+      /* =========================================================
+         10. NAVIGATION, MODALS & CLIPBOARD
+         ========================================================= */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('active', p.id === `tab-${tabName}`);
+        });
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setFilter(filterName) {
+        state.activeFilter = filterName;
+        document.querySelectorAll('.filter-pill').forEach((pill) => {
+          pill.classList.toggle('active', pill.getAttribute('data-filter') === filterName);
+        });
+        renderMediaCatalog();
+      }
+
+      function openUploadModal() {
+        document.getElementById('uploadCustomTitle').value = '';
+        document.getElementById('multiUploadInput').value = '';
+        document.getElementById('uploadModal').classList.add('open');
+      }
+
+      function closeUploadModal() {
+        document.getElementById('uploadModal').classList.remove('open');
+      }
+
+      function openPdfModal(item) {
+        document.getElementById('pdfModalTitle').textContent = item.title;
+        document.getElementById('pdfFrame').src = item.resolvedSrc;
+        document.getElementById('pdfNewTabBtn').href = item.resolvedSrc;
+        const dlBtn = document.getElementById('pdfDownloadBtn');
+        dlBtn.href = item.resolvedSrc;
+        dlBtn.setAttribute('download', item.resolvedFileName);
+        document.getElementById('pdfModal').classList.add('open');
+      }
+
+      function closePdfModal() {
+        document.getElementById('pdfModal').classList.remove('open');
+        document.getElementById('pdfFrame').src = 'about:blank';
+      }
+
+      async function copySimulatorPrompt() {
+        const btn = document.getElementById('copyPromptBtn');
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(SIMULATOR_PROMPT);
+            copied = true;
+          }
+        } catch (_) { /* fallback below */ }
+
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = SIMULATOR_PROMPT;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+          document.body.removeChild(ta);
+        }
+
+        if (copied) {
+          const original = btn.textContent;
+          btn.textContent = '¡Copiado!';
+          btn.classList.add('btn-primary');
+          btn.classList.remove('btn-cyan');
+          showToast('¡Copiado! Pégalo en el Chat de NotebookLM');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-cyan');
+          }, 2200);
+        } else {
+          showToast('Selecciona y copia el texto manualmente');
+        }
+      }
+
+      /* =========================================================
+         11. BOOTSTRAP & EVENT WIRING
+         ========================================================= */
+      function wireEvents() {
+        // Tabs
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        // Quick jump buttons on Inicio
+        document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-jump-tab');
+            const filter = btn.getAttribute('data-jump-filter');
+            switchTab(tab);
+            if (filter) setFilter(filter);
+          });
+        });
+
+        // Filters
+        document.querySelectorAll('.filter-pill').forEach((pill) => {
+          pill.addEventListener('click', () => setFilter(pill.getAttribute('data-filter')));
+        });
+
+        // Upload modal triggers
+        ['openUploadBtn', 'multimediaUploadBtn', 'inicioUploadBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', openUploadModal);
+        });
+        document.getElementById('closeUploadModalBtn').addEventListener('click', closeUploadModal);
+        document.getElementById('uploadModal').addEventListener('click', (e) => {
+          if (e.target.id === 'uploadModal') closeUploadModal();
+        });
+
+        // Dropzone & multi file input
+        const dropzone = document.getElementById('dropzone');
+        const multiInput = document.getElementById('multiUploadInput');
+
+        dropzone.addEventListener('click', () => multiInput.click());
+        dropzone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            multiInput.click();
+          }
+        });
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+          const customTitle = document.getElementById('uploadCustomTitle').value;
+          saveUploadedFiles(e.dataTransfer.files, customTitle);
+        });
+        multiInput.addEventListener('change', (e) => {
+          const customTitle = document.getElementById('uploadCustomTitle').value;
+          saveUploadedFiles(e.target.files, customTitle);
+        });
+
+        // Single card local override input
+        document.getElementById('overrideFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file && state.overrideTargetId) {
+            saveOverrideFile(state.overrideTargetId, file);
+          }
+          state.overrideTargetId = null;
+        });
+
+        // PDF Modal
+        document.getElementById('closePdfModalBtn').addEventListener('click', closePdfModal);
+        document.getElementById('pdfModal').addEventListener('click', (e) => {
+          if (e.target.id === 'pdfModal') closePdfModal();
+        });
+
+        // Flashcards
+        const flipCard = () => {
+          state.fcFlipped = !state.fcFlipped;
+          renderFlashcard();
+        };
+        document.getElementById('fcCard').addEventListener('click', flipCard);
+        document.getElementById('fcCard').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipCard();
+          }
+        });
+        document.getElementById('fcFlipBtn').addEventListener('click', flipCard);
+        document.getElementById('fcPrevBtn').addEventListener('click', () => {
+          state.fcIndex = (state.fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+          state.fcFlipped = false;
+          resetTimer();
+          renderFlashcard();
+        });
+        document.getElementById('fcNextBtn').addEventListener('click', () => {
+          state.fcIndex = (state.fcIndex + 1) % FLASHCARDS.length;
+          state.fcFlipped = false;
+          resetTimer();
+          renderFlashcard();
+        });
+
+        // Timer
+        document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+        document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+
+        // NotebookLM Prompt Copy
+        document.getElementById('copyPromptBtn').addEventListener('click', copySimulatorPrompt);
+
+        // Escape key closes modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeUploadModal();
+            closePdfModal();
+          }
+        });
+      }
+
+      async function init() {
+        wireEvents();
+        renderDefensaStatic();
+        renderFlashcard();
+        updateTimerDisplay();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        await hydrateLocalFiles();
+        await probePreloadedFiles();
+        updateProgressUI();
+        renderMediaCatalog();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
