@@ -2231,6 +2231,29 @@ Comienza ahora presentando brevemente a la comisión y haciendo la Pregunta 1.`;
       /* =========================================================
          6. PRELOADED MEDIA AVAILABILITY CHECK
          ========================================================= */
+      async function checkMediaExists(src) {
+        try {
+          const res = await fetch(src, {
+            method: 'GET',
+            headers: { Range: 'bytes=0-0' }
+          });
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if ((res.status === 200 || res.status === 206) && !ct.includes('text/html')) {
+            if (res.body && typeof res.body.cancel === 'function') {
+              res.body.cancel().catch(() => {});
+            }
+            return 'ready';
+          }
+          if (res.status === 404 || res.status === 410 || ct.includes('text/html')) {
+            return 'missing';
+          }
+          return 'ready';
+        } catch (_) {
+          // Transient network/range hiccup: keep native player available instead of falsely marking missing
+          return 'ready';
+        }
+      }
+
       async function probePreloadedFiles() {
         const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
         if (!isHttp) {
@@ -2247,17 +2270,7 @@ Comienza ahora presentando brevemente a la comisión y haciendo la Pregunta 1.`;
               state.preloadedStatus[item.id] = 'ready';
               return;
             }
-            try {
-              const res = await fetch(item.src, { method: 'HEAD', cache: 'no-store' });
-              const ct = (res.headers.get('content-type') || '').toLowerCase();
-              if (res.ok && !ct.includes('text/html')) {
-                state.preloadedStatus[item.id] = 'ready';
-              } else {
-                state.preloadedStatus[item.id] = 'missing';
-              }
-            } catch (_) {
-              state.preloadedStatus[item.id] = 'missing';
-            }
+            state.preloadedStatus[item.id] = await checkMediaExists(item.src);
           })
         );
       }
@@ -2476,9 +2489,11 @@ Comienza ahora presentando brevemente a la comisión y haciendo la Pregunta 1.`;
 
           media.playbackRate = state.playbackRate;
 
-          // If local file in ./media/ fails to load (e.g. file:// or missing), gracefully switch to clean fallback card
-          media.addEventListener('error', () => {
-            if (item.isPreloaded && !item.hasOverride) {
+          // Only switch to fallback card if the file is genuinely absent (404/410/HTML)
+          media.addEventListener('error', async () => {
+            if (!item.isPreloaded || item.hasOverride) return;
+            const status = await checkMediaExists(item.src);
+            if (status === 'missing') {
               state.preloadedStatus[item.id] = 'missing';
               renderMediaCatalog();
             }
